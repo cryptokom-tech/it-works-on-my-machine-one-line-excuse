@@ -27,6 +27,10 @@ def main() -> None:
     assert written == LINE, "entry.txt does not match the line"
     assert 1 <= len(written) <= 200, "entry length outside 1-200 chars"
     assert written.strip(), "entry is whitespace-only"
+    # The leaderboard shows the entry's byte size, so keep that honest too:
+    # the line must stay a single line with no trailing newline.
+    assert len(written.encode("utf-8")) <= 200, "entry over 200 bytes"
+    assert "\n" not in written, "entry must be a single line"
 
 
 if __name__ == "__main__":
